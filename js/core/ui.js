@@ -177,9 +177,21 @@
    * Gráfica de barras (agrupadas u horizontales).
    * @param {object} op {series:[{nombre,color,valores:[]}], etiquetas:[], horizontal, max}
    */
-  function barras(canvas, opciones) {
+ 
+function barras(canvas, opciones) {
     var op = opciones || {};
     var ctx = canvas.getContext('2d');
+
+    // Obtener colores del tema activo
+    var estilos = getComputedStyle(document.body);
+
+    var colores = {
+      rejilla: estilos.getPropertyValue('--borde').trim(),
+      texto: estilos.getPropertyValue('--texto-tenue').trim(),
+      textoValor: estilos.getPropertyValue('--texto-suave').trim(),
+      azul: estilos.getPropertyValue('--azul').trim()
+    };
+
     var dpr = global.devicePixelRatio || 1;
     var w = canvas.clientWidth || 400, h = canvas.clientHeight || 220;
     canvas.width = w * dpr; canvas.height = h * dpr;
@@ -194,25 +206,31 @@
     var ancho = w - margen.izquierda - margen.derecha;
     var alto = h - margen.arriba - margen.abajo;
     var maximo = op.max || 0;
+
     series.forEach(function (s) {
       maximo = Math.max(maximo, Math.max.apply(null, s.valores.concat([0])));
     });
+
     if (!maximo) { maximo = 1; }
     var escala = alto / maximo;
 
-    // rejilla y eje
-    ctx.strokeStyle = '#EAF0F7';
-    ctx.fillStyle = '#8A9BAE';
+    // Rejilla y eje
+    ctx.strokeStyle = colores.rejilla;
+    ctx.fillStyle = colores.texto;
     ctx.font = '500 10px "Segoe UI", system-ui, sans-serif';
     ctx.textAlign = 'right';
+
     var lineas = 4;
+
     for (var i = 0; i <= lineas; i++) {
       var valor = maximo / lineas * i;
       var y = margen.arriba + alto - valor * escala;
+
       ctx.beginPath();
       ctx.moveTo(margen.izquierda, y);
       ctx.lineTo(w - margen.derecha, y);
       ctx.stroke();
+
       ctx.fillText(U.monedaCorta(valor), margen.izquierda - 8, y + 3);
     }
 
@@ -221,26 +239,32 @@
     var anchoBarra = Math.max(6, (anchoGrupo * 0.62) / series.length);
 
     ctx.textAlign = 'center';
+
     etiquetas.forEach(function (etq, idx) {
       var centro = margen.izquierda + anchoGrupo * idx + anchoGrupo / 2;
+
       series.forEach(function (s, si) {
         var v = U.num(s.valores[idx]);
         var altura = Math.max(0, v * escala);
         var x = centro - (anchoBarra * series.length) / 2 + si * anchoBarra + 1;
         var y = margen.arriba + alto - altura;
-        ctx.fillStyle = s.color || '#1E88E5';
+
+        ctx.fillStyle = s.color || colores.azul;
         redondeado(ctx, x, y, Math.max(3, anchoBarra - 2), altura, 4);
+
         if (op.mostrarValores && v > 0) {
-          ctx.fillStyle = '#5A7290';
+          ctx.fillStyle = colores.textoValor;
           ctx.font = '600 9px "Segoe UI", system-ui, sans-serif';
           ctx.fillText(U.monedaCorta(v), x + anchoBarra / 2, y - 3);
         }
       });
-      ctx.fillStyle = '#5A7290';
+
+      ctx.fillStyle = colores.textoValor;
       ctx.font = '600 10px "Segoe UI", system-ui, sans-serif';
       ctx.fillText(etq, centro, h - 8);
     });
-  }
+}
+
 
   /** Gráfica de línea para series temporales (tendencias y medias móviles). */
   function linea(canvas, opciones) {
@@ -280,7 +304,7 @@
         var y = margen.arriba + alto - (U.num(v) / maximo) * alto;
         if (idx === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
       });
-      ctx.strokeStyle = s.color || '#1E88E5';
+      ctx.strokeStyle = s.color || '#e51ed4';
       ctx.lineWidth = s.grosor || 2.4;
       ctx.setLineDash(s.punteada ? [5, 4] : []);
       ctx.stroke();
@@ -289,7 +313,7 @@
         ctx.lineTo(margen.izquierda + paso * (s.valores.length - 1), margen.arriba + alto);
         ctx.lineTo(margen.izquierda, margen.arriba + alto);
         ctx.closePath();
-        ctx.fillStyle = (s.color || '#1E88E5') + '22';
+        ctx.fillStyle = (s.color || '#e51ee5') + '22';
         ctx.fill();
       }
       s.valores.forEach(function (v, idx) {

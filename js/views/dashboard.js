@@ -71,22 +71,50 @@
     ]));
 
     /* ------------------------------------------------ tarjetas rápidas */
-    var alertasCriticas = al.filter(function (a) { return a.nivel === 'critico'; }).length;
-    var avisos = al.filter(function (a) { return a.nivel === 'aviso'; }).length;
-    vista.appendChild(U.crear('section', { class: 'grid grid--4' }, [
-      tarjetaKPI('Movimientos del mes', String(t.registros), 'registros capturados', '#1E88E5'),
-      tarjetaKPI('Categoría con mayor gasto',
-        resumen.filas.length ? resumen.filas[0].nombre : '—',
-        resumen.filas.length ? U.moneda(resumen.filas[0].total) + ' · ' + resumen.filas[0].porcentaje + ' %' : 'Sin gastos',
-        resumen.filas.length ? resumen.filas[0].color : '#6B8CAE'),
-      tarjetaKPI('Alertas activas', String(alertasCriticas + avisos),
-        alertasCriticas + ' críticas · ' + avisos + ' avisos',
-        alertasCriticas ? '#D64545' : (avisos ? '#E0A030' : '#2E9E6B')),
-      tarjetaKPI('Proyección de cierre', proy.cerrado ? 'Mes cerrado' : U.moneda(proy.gastoEstimado),
-        proy.cerrado ? 'Periodo finalizado'
-          : (proy.excede ? 'Supera el límite en ' + U.moneda(proy.exceso) : 'Dentro del presupuesto'),
-        proy.excede ? '#D64545' : '#0F8B8D')
-    ]));
+   var alertasCriticas = al.filter(function (a) {
+  return a.nivel === 'critico';
+}).length;
+
+var avisos = al.filter(function (a) {
+  return a.nivel === 'aviso';
+}).length;
+
+vista.appendChild(U.crear('section', { class: 'grid grid--4' }, [
+
+  tarjetaKPI(
+    'Movimientos del mes',
+    String(t.registros),
+    'registros capturados'
+  ),
+
+  tarjetaKPI(
+    'Categoría con mayor gasto',
+    resumen.filas.length ? resumen.filas[0].nombre : '—',
+    resumen.filas.length
+      ? U.moneda(resumen.filas[0].total) + ' · ' + resumen.filas[0].porcentaje + ' %'
+      : 'Sin gastos',
+    resumen.filas.length ? resumen.filas[0].color : 'var(--texto-suave)'
+  ),
+
+  tarjetaKPI(
+    'Alertas activas',
+    String(alertasCriticas + avisos),
+    alertasCriticas + ' críticas · ' + avisos + ' avisos',
+    alertasCriticas ? 'var(--rojo)' : (avisos ? 'var(--ambar)' : 'var(--verde)')
+  ),
+
+  tarjetaKPI(
+    'Proyección de cierre',
+    proy.cerrado ? 'Mes cerrado' : U.moneda(proy.gastoEstimado),
+    proy.cerrado
+      ? 'Periodo finalizado'
+      : (proy.excede
+          ? 'Supera el límite en ' + U.moneda(proy.exceso)
+          : 'Dentro del presupuesto'),
+    proy.excede ? 'var(--rojo)' : 'var(--verde)'
+  )
+
+]));
 
     /* --------------------------------------------------- alertas */
     var bloqueAlertas = U.crear('section', { class: 'tarjeta' }, [
@@ -180,11 +208,13 @@
       ]),
       U.crear('canvas', { class: 'canvas-barras', id: 'barras-panel', width: '420', height: '210' }),
       UI.leyenda([
-        { etiqueta: 'Ingresos', color: '#2E9E6B' },
-        { etiqueta: 'Gastos', color: '#D64545' }
+        { etiqueta: 'Ingresos', color: 'var(--verde)' },
+        { etiqueta: 'Gastos', color: 'var(--rojo)' }
       ])
     ]);
     tres.appendChild(comparativa);
+    
+    var tema = getComputedStyle(document.body);
 
     var top = U.crear('div', { class: 'tarjeta' }, [
       U.crear('header', { class: 'tarjeta__cabecera' }, [
@@ -275,12 +305,16 @@
   }
 
   function tarjetaKPI(titulo, valor, pie, color) {
-    return U.crear('div', { class: 'kpi', style: '--kpi:' + color }, [
+    return U.crear('div', { class: 'kpi' }, [
       U.crear('span', { class: 'kpi__titulo', text: titulo }),
-      U.crear('b', { class: 'kpi__valor', text: valor }),
+      U.crear('b', {
+        class: 'kpi__valor',
+        text: valor,
+        style: 'color: ' + color
+      }),
       U.crear('small', { class: 'kpi__pie', text: pie })
     ]);
-  }
+}
 
   function alertaNodo(a) {
     var iconos = { critico: '⛔', aviso: '⚠', info: 'ℹ', exito: '✓' };
@@ -334,10 +368,18 @@
       UI.barras(cBarras, {
         etiquetas: serie.map(function (s) { return s.etiqueta; }),
         series: [
-          { nombre: 'Ingresos', color: '#2E9E6B', valores: serie.map(function (s) { return s.ingresos; }) },
-          { nombre: 'Gastos', color: '#D64545', valores: serie.map(function (s) { return s.gastos; }) }
-        ]
-      });
+        {
+          nombre: 'Ingresos',
+          color: getComputedStyle(document.body).getPropertyValue('--verde').trim(),
+          valores: serie.map(function (s) { return s.ingresos; })
+        },
+        {
+          nombre: 'Gastos',
+          color: getComputedStyle(document.body).getPropertyValue('--rojo').trim(),
+         valores: serie.map(function (s) { return s.gastos; })
+       } 
+      ]
+    });
     }
   }
 

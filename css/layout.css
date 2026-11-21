@@ -13,7 +13,7 @@
   width: var(--lateral-ancho);
   flex: 0 0 var(--lateral-ancho);
   background: var(--navy-900);
-  color: #DCE8F5;
+  color: var(--texto-menu);
   display: flex;
   flex-direction: column;
   padding: 18px 14px;
@@ -28,7 +28,7 @@
   align-items: center;
   gap: 11px;
   padding: 6px 8px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  border-bottom: 1px solid var(--blanco-10);
   margin-bottom: 14px;
 }
 
@@ -37,14 +37,14 @@
   border-radius: 11px;
   display: grid; place-items: center;
   background: var(--azul);
-  color: #fff;
+  color: var(--blanco);
   font-size: 19px;
   box-shadow: var(--sombra-acento);
 }
 
 .marca__texto { display: flex; flex-direction: column; line-height: 1.2; }
-.marca__texto b { color: #fff; font-size: .95rem; }
-.marca__texto small { color: #8FB4D6; font-size: .72rem; }
+.marca__texto b { color: var(--blanco); font-size: .95rem; }
+.marca__texto small { color: var(--texto-menu-3); font-size: .72rem; }
 
 .menu { display: flex; flex-direction: column; gap: 3px; flex: 1; }
 
@@ -56,7 +56,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #B9CFE6;
+  color: var(--texto-menu-2);
   font-size: .88rem;
   font-weight: 500;
   text-align: left;
@@ -65,26 +65,25 @@
 }
 
 .menu__item .icono { width: 18px; height: 18px; flex: 0 0 18px; }
-.menu__item:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+.menu__item:hover { background: var(--blanco-09); color: var(--blanco); }
 .menu__item--activo {
   background: var(--azul-10);
-  color: #fff;
+  color: var(--blanco);
   font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--azul);
 }
 
-.lateral__pie { border-top: 1px solid rgba(255, 255, 255, .10); padding-top: 12px; }
+.lateral__pie { border-top: 1px solid var(--blanco-10); padding-top: 12px; }
 
 .usuario { display: flex; align-items: center; gap: 10px; padding: 6px 8px 10px; }
 .usuario__avatar {
   width: 34px; height: 34px; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, .14);
-  color: #fff; font-size: .78rem; font-weight: 700;
+  background: var(--blanco-14);
+  color: var(--blanco); font-size: .78rem; font-weight: 700;
 }
 .usuario__det { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.usuario__det b { color: #fff; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.usuario__det small { color: #8FB4D6; font-size: .7rem; }
+.usuario__det b { color: var(--blanco); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.usuario__det small { color: var(--texto-menu-3); font-size: .7rem; }
 .lateral__acciones { padding: 0 4px; }
 
 /* ----------------------------------------------------------- área principal */
@@ -104,7 +103,7 @@
   align-items: center;
   gap: 14px;
   padding: 13px 26px;
-  background: rgba(255, 255, 255, .92);
+  background: var(--blanco-92);
   backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid var(--borde);
 }
@@ -120,7 +119,7 @@
   min-width: 17px; height: 17px;
   border-radius: 9px;
   background: var(--ambar);
-  color: #fff;
+  color: var(--blanco);
   font-size: .62rem;
   font-weight: 700;
   display: grid; place-items: center;
@@ -154,7 +153,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 18px;
+  gap: 15px;
   flex-wrap: wrap;
 }
 
@@ -176,8 +175,8 @@
 .pin__caja {
   width: 100%;
   max-width: 340px;
-  background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .14);
+  background: var(--blanco-06);
+  border: 1px solid var(--blanco-14);
   border-radius: var(--radio-lg);
   padding: 26px 22px 20px;
   text-align: center;
@@ -193,18 +192,18 @@
   border-radius: 15px;
   display: grid; place-items: center;
   background: var(--azul);
-  color: #fff; font-size: 25px;
+  color: var(--blanco); font-size: 25px;
 }
-.pin__titulo { color: #fff; font-size: 1.2rem; }
-.pin__texto { color: #A8C6E2; font-size: .84rem; }
+.pin__titulo { color: var(--blanco); font-size: 1.2rem; }
+.pin__texto { color: var(--texto-hero-3); font-size: .84rem; }
 
 .pin__puntos { display: flex; gap: 10px; margin: 6px 0 2px; }
 .pin__punto {
   width: 13px; height: 13px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, .45);
+  border: 2px solid var(--blanco-45);
   transition: background var(--transicion), transform var(--transicion);
 }
-.pin__punto--lleno { background: #fff; border-color: #fff; transform: scale(1.12); }
+.pin__punto--lleno { background: var(--blanco); border-color: var(--blanco); transform: scale(1.12); }
 
 .pin__teclado {
   display: grid;
@@ -217,19 +216,19 @@
 .pin__tecla {
   padding: 13px 0;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
+  border: 1px solid var(--blanco-16);
+  background: var(--blanco-08);
+  color: var(--blanco);
   font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
   transition: background var(--transicion), transform var(--transicion);
 }
-.pin__tecla:hover { background: rgba(255, 255, 255, .18); }
+.pin__tecla:hover { background: var(--blanco-18); }
 .pin__tecla:active { transform: scale(.96); }
-.pin__tecla--accion { background: rgba(30, 136, 229, .35); }
+.pin__tecla--accion { background: var(--azul-35); }
 
-.pin__error { color: #FFB4A8; font-size: .8rem; min-height: 18px; }
+.pin__error { color: var(--error-claro); font-size: .8rem; min-height: 18px; }
 .pin__error--visible { font-weight: 600; }
 
 /* --------------------------------------------------------------- responsive */

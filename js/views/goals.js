@@ -93,8 +93,9 @@
       tr.appendChild(U.crear('td', { class: 'der', text: c.aportes ? '−' + U.moneda(c.aportes) : '—' }));
       tr.appendChild(U.crear('td', { class: 'der' }, [U.crear('b', { text: U.moneda(c.saldo) })]));
       tr.appendChild(U.crear('td', { class: 'acciones-celda' }, [
-        botonIcono('editar', 'Editar cuenta', function () { abrirModalCuenta(c.cuenta); }),
-        App.state.cuentas().length > 1 ? botonIcono('borrar', 'Eliminar cuenta', function () {
+        U.crear('div', { class: 'acciones-celda__grupo' }, [
+          botonIcono('editar', 'Editar cuenta', function () { abrirModalCuenta(c.cuenta); }),
+          App.state.cuentas().length > 1 ? botonIcono('borrar', 'Eliminar cuenta', function () {
           var usos = App.movimientos.contar(function (m) { return m.cuentaId === c.cuenta.id; });
           if (usos) {
             App.notify.alerta('No se puede eliminar: la cuenta tiene ' + usos + ' movimientos asociados.');
@@ -107,7 +108,8 @@
               App.notify.exito('Cuenta eliminada.');
               App.app.refrescar();
             });
-        }) : null
+          }) : null
+        ])
       ]));
       tbody.appendChild(tr);
     });
@@ -159,13 +161,14 @@
         }));
         tr.appendChild(U.crear('td', {}, [UI.chip(r.activo ? 'Activo' : 'Pausado', null, r.activo ? 'chip--ok' : 'chip--sin-limite')]));
         tr.appendChild(U.crear('td', { class: 'acciones-celda' }, [
-          botonIcono('editar', 'Editar', function () { abrirModalRecurrente(r); }),
-          botonIcono(r.activo ? 'cerrar' : 'inicio', r.activo ? 'Pausar' : 'Reactivar', function () {
+          U.crear('div', { class: 'acciones-celda__grupo' }, [
+            botonIcono('editar', 'Editar', function () { abrirModalRecurrente(r); }),
+            botonIcono(r.activo ? 'cerrar' : 'inicio', r.activo ? 'Pausar' : 'Reactivar', function () {
             App.recurrentes.actualizar(r.id, { activo: !r.activo });
             App.notify.info('Recurrencia ' + (r.activo ? 'pausada' : 'reactivada') + '.');
             App.app.refrescar();
-          }),
-          botonIcono('borrar', 'Eliminar', function () {
+            }),
+            botonIcono('borrar', 'Eliminar', function () {
             App.notify.confirmar('¿Eliminar la recurrencia «' + r.nombre + '»? Los movimientos ya registrados se conservan.', { peligro: true })
               .then(function (ok) {
                 if (!ok) { return; }
@@ -173,7 +176,8 @@
                 App.notify.exito('Recurrencia eliminada.');
                 App.app.refrescar();
               });
-          })
+            })
+          ])
         ]));
         tbRec.appendChild(tr);
       });

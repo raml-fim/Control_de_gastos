@@ -51,10 +51,10 @@
 
     /* --------------------------------------------------------------- KPIs */
     vista.appendChild(U.crear('section', { class: 'grid grid--4' }, [
-      kpi('Ingresos', U.moneda(t.ingresos), variacion(comp.variacionIngresos, 'vs mes anterior'), '#2E9E6B'),
-      kpi('Gastos', U.moneda(t.gastos), variacion(comp.variacionGastos, 'vs mes anterior'), '#D64545'),
-      kpi('Ahorro del mes', U.moneda(ahorro.neto), 'Tasa de ahorro ' + ahorro.tasaAhorro + ' %', '#1E88E5'),
-      kpi('Saldo disponible', U.moneda(A.saldoDisponible()), 'Histórico completo', '#0F8B8D')
+      kpi('Ingresos', U.moneda(t.ingresos), variacion(comp.variacionIngresos, 'vs mes anterior'), 'var(--verde)'),
+      kpi('Gastos', U.moneda(t.gastos), variacion(comp.variacionGastos, 'vs mes anterior'), 'var(--rojo)'),
+      kpi('Ahorro del mes', U.moneda(ahorro.neto), 'Tasa de ahorro ' + ahorro.tasaAhorro + ' %', 'var(--azul)'),
+      kpi('Saldo disponible', U.moneda(A.saldoDisponible()), 'Histórico completo', 'var(--teal)')
     ]));
 
     /* -------------------------------------------------- estado y proyección */
@@ -245,9 +245,9 @@
 
   /* ---------------------------------------------------------------- piezas */
   function kpi(titulo, valor, pie, color) {
-    return U.crear('div', { class: 'kpi', style: '--kpi:' + color }, [
+    return U.crear('div', { class: 'kpi' }, [
       U.crear('span', { class: 'kpi__titulo', text: titulo }),
-      U.crear('b', { class: 'kpi__valor', text: valor }),
+      U.crear('b', { class: 'kpi__valor', text: valor, style: 'color: ' + color }),
       U.crear('small', { class: 'kpi__pie', text: pie })
     ]);
   }
@@ -483,8 +483,8 @@
       UI.barras(barras, {
         etiquetas: serie.map(function (s) { return s.etiqueta; }),
         series: [
-          { nombre: 'Ingresos', color: '#2E9E6B', valores: serie.map(function (s) { return s.ingresos; }) },
-          { nombre: 'Gastos', color: '#D64545', valores: serie.map(function (s) { return s.gastos; }) }
+          { nombre: 'Ingresos', color: getComputedStyle(document.body).getPropertyValue('--verde').trim(), valores: serie.map(function (s) { return s.ingresos; }) },
+          { nombre: 'Gastos', color:getComputedStyle(document.body).getPropertyValue('--rojo').trim(), valores: serie.map(function (s) { return s.gastos; }) }
         ]
       });
     }

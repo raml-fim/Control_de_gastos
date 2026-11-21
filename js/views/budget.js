@@ -137,8 +137,10 @@
       ]));
       tr.appendChild(U.crear('td', {}, [UI.chip(etiquetaEstado(estadoFila), null, 'chip--' + estadoFila)]));
       tr.appendChild(U.crear('td', { class: 'acciones-celda' }, [
-        icono('editar', 'Editar categoría', function () { editarCategoria(c); }),
-        limpiarLimiteBoton(c, limite)
+        U.crear('div', { class: 'acciones-celda__grupo' }, [
+          icono('editar', 'Editar categoría', function () { editarCategoria(c); }),
+          limpiarLimiteBoton(c, limite)
+        ])
       ]));
       tbody.appendChild(tr);
     });
@@ -152,7 +154,7 @@
     var tarjetaComp = U.crear('section', { class: 'tarjeta' });
     tarjetaComp.appendChild(U.crear('header', { class: 'tarjeta__cabecera' }, [
       U.crear('h2', { text: 'Comparación de los últimos 4 meses' }),
-      UI.leyenda([{ etiqueta: 'Gastos por mes', color: '#1E88E5' }])
+      UI.leyenda([{ etiqueta: 'Gastos por mes', color: getComputedStyle(document.body).getPropertyValue('--azul').trim() }])
     ]));
     tarjetaComp.appendChild(U.crear('canvas', { class: 'canvas-barras canvas-barras--alto', id: 'barras-presupuesto' }));
     vista.appendChild(tarjetaComp);
@@ -170,12 +172,12 @@
     App.state.categorias().forEach(function (c) {
       listaProp.appendChild(U.crear('div', { class: 'categoria-item' + (c.oculta ? ' categoria-item--oculta' : '') }, [
         U.crear('span', { class: 'categoria-item__icono', style: 'background:' + c.color, text: c.icono }),
-        U.crear('span', { class: 'categoria-item__det' }, [
-          U.crear('b', { text: c.nombre }),
+        U.crear('div', { class: 'categoria-item__det' }, [
+          U.crear('p', { class: 'categoria-item__nombre', text: c.nombre }),
           U.crear('small', { text: (c.tipo === 'ingreso' ? 'Ingreso' : 'Gasto') + (c.predefinida ? ' · predefinida' : ' · propia') + (c.oculta ? ' · oculta' : '') })
         ]),
         U.crear('span', { class: 'categoria-item__acc' }, [
-          icono('editar', 'Renombrar', function () { editarCategoria(c); }),
+          icono('editar', 'Editar', function () { editarCategoria(c); }),
           icono(c.oculta ? 'inicio' : 'cerrar', c.oculta ? 'Mostrar' : 'Ocultar', function () {
             App.categorias.actualizar(c.id, { oculta: !c.oculta });
             App.notify.info(c.oculta ? 'Categoría visible de nuevo.' : 'Categoría oculta. Sus movimientos se conservan.');
@@ -236,16 +238,17 @@
     ]);
   }
 
-  function icono(nombre, titulo, fn) {
+  function icono(nombre, titulo, fn, etiqueta) {
     return U.crear('button', {
-      class: 'btn-icono', type: 'button', title: titulo, 'aria-label': titulo, onclick: fn
-    }, [UI.icono(nombre)]);
+      class: 'btn-icono' + (etiqueta ? ' btn-icono--etiquetado' : ''),
+      type: 'button', title: titulo, 'aria-label': titulo, onclick: fn
+    }, [UI.icono(nombre), etiqueta ? document.createTextNode(etiqueta) : null]);
   }
 
   function limpiarLimiteBoton(categoria, limite) {
     return U.crear('button', {
-      class: 'btn-icono' + (limite ? '' : ' btn-icono--inactivo'),
-      type: 'button', title: 'Quitar límite', 'aria-label': 'Quitar límite', disabled: limite ? null : 'disabled',
+      class: 'btn-icono btn-icono--etiquetado' + (limite ? '' : ' btn-icono--inactivo'),
+      type: 'button', title: 'Eliminar límite', 'aria-label': 'Eliminar límite', disabled: limite ? null : 'disabled',
       onclick: function () {
         var p = App.state.presupuesto(periodo, categoria.id);
         if (!p) { return; }
@@ -362,7 +365,7 @@
     UI.barras(canvas, {
       etiquetas: serie.map(function (s) { return s.etiqueta; }),
       mostrarValores: true,
-      series: [{ nombre: 'Gastos', color: '#1E88E5', valores: serie.map(function (s) { return s.gastos; }) }]
+      series: [{ nombre: 'Gastos', color: getComputedStyle(document.body).getPropertyValue('--azul').trim(), valores: serie.map(function (s) { return s.gastos; }) }]
     });
   }
 
