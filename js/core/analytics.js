@@ -60,10 +60,12 @@
     return totales(App.state.movimientosDe(periodo || U.periodoActual()));
   }
 
-  /** RF-04: saldo disponible = ingresos − gastos de toda la historia. */
-  function saldoDisponible() {
-    return totales(App.movimientos.todos()).neto;
-  }
+/** Saldo disponible (RF-04): ingresos − gastos − aportes a metas de ahorro (RF-15). */
+function saldoDisponible() {
+  // El dinero aportado a metas ya está apartado, por eso se descuenta del saldo
+  var aportes = U.suma(App.aportes.todos(), function (a) { return a.monto; });
+  return U.redondear(totales(App.movimientos.todos()).neto - aportes);
+}
 
   /** Saldo por cuenta (RF-26): saldo inicial + ingresos − gastos − aportes + retiros. */
   function saldoPorCuenta() {
