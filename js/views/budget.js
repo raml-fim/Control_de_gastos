@@ -198,7 +198,9 @@
   /* --------------------------------------------------------------- helpers */
   function selectorPeriodo() {
     var sel = U.crear('select', { class: 'select-periodo', 'aria-label': 'Periodo del presupuesto' });
-    U.ultimosPeriodos(6).reverse().forEach(function (p) {
+// RF-12 y RF-13: la lista incluye el mes siguiente (el más reciente primero)
+// para poder planear su presupuesto; la pantalla sigue abriendo en el mes actual
+U.ultimosPeriodos(7, U.sumarMeses(U.periodoActual(), 1)).reverse().forEach(function (p) {
       var o = U.crear('option', { value: p, text: U.nombreMes(p) });
       if (p === periodo) { o.selected = true; }
       sel.appendChild(o);
